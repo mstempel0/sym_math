@@ -1,0 +1,33 @@
+[project]
+dependencies = []
+name = "sym_math"
+requires-python = ">= 3.11"
+version = "0.1.0"
+
+[build-system]
+build-backend = "hatchling.build"
+requires = ["hatchling"]
+
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = ["osx-arm64"]
+
+[tool.pixi.pypi-dependencies]
+sym_math = { path = ".", editable = true }
+
+[tool.pixi.tasks]
+
+[tool.pixi.dependencies]
+numpy = ">=2.5.2,<3"
+sympy = ">=1.14.0,<2"
+
+[tool.pixi.feature.notebook.dependencies]
+jupyter = "*"
+ipykernel = "*"
+
+[tool.pixi.feature.viz.dependencies]
+matplotlib = "*"
+
+[tool.pixi.environments]
+default = { features = [] }
+dev = { features = ["notebook", "viz"] }
